@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hair Color Studio</title>
+    <meta name="description" content="Discover and try on your next hair color virtually.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="css/style.css?v=4">
+</head>
+<body>
+    <!-- Navbar -->
+    <header class="navbar">
+        <button id="menu-toggle" class="icon-btn ghost-btn" title="Menu"><i class="ph ph-list"></i></button>
+        <button id="map-btn" class="icon-btn ghost-btn" style="margin-left: 10px;" title="Stores Map"><i class="ph ph-map-pin"></i></button>
+        <div class="logo">Hair Color Studio</div>
+    </header>
+
+    <!-- Sidebar Menu -->
+    <nav id="sidebar" class="sidebar">
+        <button id="menu-close" class="icon-btn ghost-btn"><i class="ph ph-x"></i></button>
+        <ul class="nav-links">
+            <li><a href="#hero" class="nav-link">Home</a></li>
+            <li><a href="#bleaching" class="nav-link">Bleaching</a></li>
+            <li><a href="#color" class="nav-link">Color</a></li>
+            <li><a href="#care" class="nav-link">Care</a></li>
+            <li><a href="#tutorials" class="nav-link">Tutorials</a></li>
+        </ul>
+    </nav>
+    <div id="sidebar-overlay" class="sidebar-overlay"></div>
+
+    <!-- Main Landing Page -->
+    <div class="main-content">
+        <!-- Hero Section -->
+        <section id="hero" class="hero-section flex-center" style="position: relative;">
+            <!-- Bangs Curtain -->
+            <div class="bangs-container">
+                <div class="try-on-hidden-btn mirror-wrapper">
+                    <button id="start-btn-bangs" class="mirror-btn" title="Virtual Try-On"></button>
+                </div>
+                <div class="bangs-clip">
+                    <!-- glow layers — behind the hair -->
+                    <div class="bang-glow bang-glow-left"></div>
+                    <div class="bang-glow bang-glow-right"></div>
+                    <!-- hair layers -->
+                    <div class="bang-half bang-left"></div>
+                    <div class="bang-half bang-right"></div>
+                </div>
+
+            </div>
+
+            <div class="landing-content text-center" style="margin-top: 600px; position: relative; z-index: 200;">
+                <h2 class="mirror-text" style="transform: translateY(-40px);">Maybe i need change?</h2>
+            </div>
+        </section>
+
+        <!-- Inspiration Section -->
+        <section id="inspiration" class="content-section alt-bg">
+            <div class="container">
+                <h2 class="section-title text-center">Inspiration Gallery</h2>
+                <p class="section-subtitle text-center" style="margin-bottom: 2rem;">Hover over a look to try the color on yourself!</p>
+                <div class="inspiration-grid" id="landing-inspiration-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Color Section -->
+        <section id="color" class="content-section">
+            <div class="container">
+                <h2 class="section-title">Color: Popular Shades</h2>
+                <div class="products-grid" id="landing-colors-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Bleaching Section -->
+        <section id="bleaching" class="content-section alt-bg">
+            <div class="container">
+                <h2 class="section-title">Bleaching: The Perfect Base</h2>
+                <p class="section-subtitle">Vibrant colors require a good base. Here are the best products for safe bleaching.</p>
+                <div class="products-grid" id="landing-bleaching-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Care Section -->
+        <section id="care" class="content-section">
+            <div class="container">
+                <h2 class="section-title">Care: Preserving Color and Health</h2>
+                <p class="section-subtitle">Tutorials and tips for dyed hair care.</p>
+                <div class="tutorials-grid" id="landing-care-grid">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Tutorials Section -->
+        <section id="tutorials" class="content-section alt-bg">
+            <div class="container">
+                <h2 class="section-title text-center">Tutorials</h2>
+                <p class="section-subtitle text-center">Watch how to color your hair at home — tips from professionals</p>
+                <div class="vid-grid">
+
+                    <div class="vid-card">
+                        <video class="vid-player" controls preload="metadata" poster="">
+                            <source src="vid/dyeing.mp4" type="video/mp4">
+                        </video>
+                        <p class="vid-title">Dyeing My Hair Myself At Home!</p>
+                    </div>
+
+                    <div class="vid-card">
+                        <video class="vid-player" controls preload="metadata">
+                            <source src="vid/glowup.mp4" type="video/mp4">
+                        </video>
+                        <p class="vid-title">Glow Up With Me — New Piercings, Hair, Makeup & More</p>
+                    </div>
+
+                    <div class="vid-card">
+                        <video class="vid-player" controls preload="metadata">
+                            <source src="vid/guide.mp4" type="video/mp4">
+                        </video>
+                        <p class="vid-title">Hairdresser's Guide To Coloring Your Own Hair</p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Virtual Try-On Modal -->
+    <div id="try-on-modal" class="try-on-modal hidden">
+        <header class="modal-header">
+            <h3>Virtual Try-On</h3>
+            <button id="close-modal-btn" class="icon-btn ghost-btn"><i class="ph ph-x"></i></button>
+        </header>
+        <main id="app-container">
+            <!-- Left Side: Photo / AI View -->
+            <section class="camera-section">
+
+                <!-- State 1: Upload Prompt -->
+                <div id="upload-prompt-area" class="upload-prompt-area">
+                    <div class="upload-content text-center">
+                        <i class="ph ph-user-square upload-icon"></i>
+                        <h3>Upload Your Photo</h3>
+                        <p>Upload a photo, pick a color — AI will recolor your hair</p>
+
+                        <div class="upload-actions">
+                            <button id="upload-gallery-btn" class="primary-btn">
+                                <i class="ph ph-image"></i> Choose Photo
+                            </button>
+                            <button id="open-camera-btn" class="icon-btn" title="Take a photo">
+                                <i class="ph ph-camera"></i>
+                            </button>
+                        </div>
+
+                        <!-- API key field -->
+                        <div class="api-key-row">
+                            <input id="api-key-input" class="api-key-input"
+                                type="password"
+                                placeholder="Enter your Gemini API key"
+                                autocomplete="off"/>
+                            <button id="api-key-toggle" class="icon-btn ghost-btn" title="Show key">
+                                <i class="ph ph-eye"></i>
+                            </button>
+                        </div>
+
+                        <p id="shade-selected-hint" class="shade-selected-hint hidden">
+                            <i class="ph ph-check-circle"></i> Shade selected — now upload your photo
+                        </p>
+                    </div>
+                    <input type="file" id="photo-input" accept="image/*" hidden>
+                </div>
+
+                <!-- State 2: Camera Capture -->
+                <div id="camera-capture-area" class="camera-capture-area hidden">
+                    <video id="webcam" autoplay playsinline class="webcam-video"></video>
+                    <div class="camera-controls">
+                        <button id="close-camera-btn" class="icon-btn ghost-btn" title="Cancel">
+                            <i class="ph ph-x"></i>
+                        </button>
+                        <button id="capture-btn" class="icon-btn capture-main-btn" title="Take photo">
+                            <i class="ph ph-aperture"></i>
+                        </button>
+                        <button id="switch-cam-btn" class="icon-btn" title="Switch camera">
+                            <i class="ph ph-camera-rotate"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- State 3: Photo Preview -->
+                <div id="photo-preview-area" class="photo-preview-area hidden">
+                    <img id="user-photo" class="user-photo-img" alt="Your photo">
+                    <div class="photo-overlay-controls">
+                        <button id="change-photo-btn" class="icon-btn" title="Upload new photo">
+                            <i class="ph ph-image"></i>
+                        </button>
+                        <button id="retake-photo-btn" class="icon-btn" title="Retake photo">
+                            <i class="ph ph-camera"></i>
+                        </button>
+                    </div>
+                    <div id="select-shade-hint" class="select-shade-hint">
+                        <i class="ph ph-arrow-right"></i> Select a shade on the right
+                    </div>
+                </div>
+
+                <!-- State 4: AI Result -->
+                <div id="ai-result-wrapper" class="ai-result-wrapper hidden">
+                    <div id="ai-result-loading" class="ai-result-loading">
+                        <div class="ai-spinner"></div>
+                        <span>Generating your look with Gemini AI…</span>
+                    </div>
+                    <img id="ai-result-img" class="ai-result-img hidden" alt="AI Generated Hair Color">
+                    <p id="ai-result-error" class="ai-result-error hidden"></p>
+                    <div id="ai-result-controls" class="ai-result-controls hidden">
+                        <button id="download-ai-btn" class="icon-btn" title="Скачать">
+                            <i class="ph ph-download-simple"></i>
+                        </button>
+                        <button id="try-again-btn" class="icon-btn" title="Новое фото">
+                            <i class="ph ph-arrow-counter-clockwise"></i>
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- Right Side: Control Panel -->
+            <section class="control-panel">
+                <header class="panel-header">
+                    <h2>Choose a Category</h2>
+                </header>
+
+                <div id="categories-container" class="scroll-container horizontal"></div>
+                <div class="divider"></div>
+
+                <header class="panel-header shade-header hidden">
+                    <h2>Choose a Shade</h2>
+                    <span id="current-category-label" class="badge"></span>
+                </header>
+                <div id="shades-container" class="scroll-container horizontal hidden"></div>
+
+                <div id="results-panel" class="results-panel hidden">
+                    <div class="results-tabs">
+                        <button class="tab-btn active" data-target="products-tab">Shop</button>
+                        <button class="tab-btn" data-target="tutorials-tab">Tutorials</button>
+                    </div>
+                    <div id="products-tab" class="tab-content active"></div>
+                    <div id="tutorials-tab" class="tab-content hidden"></div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Map Modal -->
+    <div id="map-modal" class="try-on-modal hidden" style="z-index: 250;">
+        <header class="modal-header">
+            <h3>Nearby Beauty Stores</h3>
+            <button id="close-map-btn" class="icon-btn ghost-btn"><i class="ph ph-x"></i></button>
+        </header>
+        <main style="flex: 1; padding: 2rem; display: flex; flex-direction: column; max-width: 1200px; margin: 0 auto; width: 100%;">
+            <p style="margin-bottom: 1rem; color: var(--text-secondary); text-align: center; font-size: 1.2rem;">Find the best hair color and care products at stores near you.</p>
+            <div style="flex: 1; border-radius: 24px; overflow: hidden; border: 1px solid var(--border-glass); box-shadow: 0 20px 50px rgba(0,0,0,0.1); background: rgba(255,255,255,0.5); backdrop-filter: blur(10px);">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m16!1m12!1m3!1d100000!2d-74.0059!3d40.7128!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!2m1!1sbeauty%20supply%20store!5e0!3m2!1sen!2sus!4v1714488350000!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            </div>
+        </main>
+    </div>
+
+    <script src="js/data.js?v=3"></script>
+    <script src="js/gemini.js?v=2"></script>
+    <script src="js/app.js?v=2"></script>
+</body>
+</html>
